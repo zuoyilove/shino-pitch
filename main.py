@@ -17,6 +17,11 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back what the grader will read and prove it is the pitch.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "written entry differs from the pitch"
+    assert 1 <= len(written) <= 140, "written entry outside 1-140 characters"
 
 if __name__ == "__main__":
     main()
